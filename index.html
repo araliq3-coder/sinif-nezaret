@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SinifNəzarət</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SinifNəzarət">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4f8ef7">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--bg3:#161d30;--card:#1a2235;--card2:#1f2840;--border:#2a3550;--accent:#4f8ef7;--accent2:#7c5af7;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--text:#e8edf8;--text2:#8a9ac0;--text3:#5a6a8a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 10% 10%,rgba(79,142,247,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 80%,rgba(124,90,247,.05) 0%,transparent 60%);pointer-events:none;z-index:0;}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* SETUP */
+.setup-ov{position:fixed;inset:0;z-index:999;background:rgba(5,8,18,.97);display:flex;align-items:center;justify-content:center;}
+.setup-box{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:38px;width:540px;max-width:95vw;animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
+.setup-logo{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.setup-logo-ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:20px;}
+.setup-logo-tx{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+.setup-logo-tx span{color:var(--accent);}
+.sbar{display:flex;gap:6px;margin-bottom:24px;}
+.sbar-i{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background .3s;}
+.sbar-i.done{background:var(--accent);}
+.sbar-i.active{background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.sh{display:none!important;}
+.stitle{font-size:20px;font-weight:800;margin-bottom:5px;}
+.sdesc{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6;}
+.sf{margin-bottom:13px;}
+.sf label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:5px;}
+.sf input,.sf select{width:100%;padding:11px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;}
+.sf input:focus,.sf select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.12);}
+.sf input::placeholder{color:var(--text3);}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sact{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;}
+.sstud-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border-radius:10px;padding:10px 14px;border:1px solid var(--border);}
+
+/* BUTTONS */
+.btn{padding:10px 20px;border-radius:10px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;}
+.bp{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.bp:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,142,247,.4);}
+.bg{background:var(--card2);border:1px solid var(--border);color:var(--text2);}
+.bg:hover{border-color:var(--accent);color:var(--text);}
+.bwa{background:#25D366;color:#fff;border:none;border-radius:10px;padding:10px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;}
+.bwa:hover{background:#1ebe5d;transform:translateY(-1px);}
+.bsms{background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.35);color:var(--accent);border-radius:10px;padding:10px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.bsms:hover{background:rgba(79,142,247,.22);}
+.bemail{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--yellow);border-radius:10px;padding:10px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.bemail:hover{background:rgba(245,158,11,.22);}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.5px;}
+.logo-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo span{color:var(--accent);}
+.hmeta{display:flex;align-items:center;gap:14px;}
+.livebadge{display:flex;align-items:center;gap:6px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:var(--green);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+.ldot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite;}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.hinfo{display:flex;align-items:center;gap:10px;}
+.hname{font-size:13px;font-weight:600;}
+.hrole{font-size:11px;color:var(--text2);}
+.itbtn{padding:5px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;}
+.itbtn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* MAIN */
+.main{position:relative;z-index:1;padding:26px 32px;max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:20px;}
+.ptop{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.ptitle h1{font-size:25px;font-weight:800;letter-spacing:-.8px;}
+.ptitle h1 span{color:var(--accent);}
+.ptitle p{font-size:13px;color:var(--text2);margin-top:4px;}
+.tact{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* STATS */
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;}
+.sc:hover{transform:translateY(-2px);border-color:var(--accent);}
+.sc::before{content:'';position:absolute;top:0;right:0;width:78px;height:78px;border-radius:50%;opacity:.08;transform:translate(20px,-20px);}
+.sc.bl::before{background:var(--accent)}.sc.gr::before{background:var(--green)}.sc.rd::before{background:var(--red)}.sc.yl::before{background:var(--yellow)}
+.slabel{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;}
+.sval{font-size:34px;font-weight:800;letter-spacing:-1px;margin:7px 0 3px;font-family:'JetBrains Mono',monospace;}
+.sval.bl{color:var(--accent)}.sval.gr{color:var(--green)}.sval.rd{color:var(--red)}.sval.yl{color:var(--yellow)}
+.ssub{font-size:12px;color:var(--text3);}
+.sbar2{height:3px;border-radius:2px;background:var(--bg3);margin-top:12px;overflow:hidden;}
+.sbar2-f{height:100%;border-radius:2px;transition:width 1s ease;}
+
+/* TWO-COL */
+.twocol{display:grid;grid-template-columns:1fr 390px;gap:18px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.chead{padding:15px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.chead-l{display:flex;align-items:center;gap:10px;}
+.cic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.cic.bl{background:rgba(79,142,247,.15)}.cic.gr{background:rgba(34,197,94,.15)}.cic.yl{background:rgba(245,158,11,.15)}
+.ctitle{font-size:15px;font-weight:700;}
+.csub{font-size:12px;color:var(--text2);}
+
+/* TABLE */
+.thr,.tdr{display:grid;grid-template-columns:32px 1fr 105px 78px 83px 100px 68px;gap:10px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--border);}
+.thr{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;background:var(--bg3);}
+.tdr:last-child{border-bottom:none;}
+.tdr:hover{background:var(--card2);}
+.tnum{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:center;}
+.tinf{display:flex;align-items:center;gap:9px;}
+.tav{width:28px;height:28px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.tname{font-size:13px;font-weight:600;}
+.tpar{font-size:11px;color:var(--text2);}
+.ab{display:inline-flex;align-items:center;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:700;}
+.ab.p{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25);}
+.ab.a{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.25);}
+.ab.l{background:rgba(245,158,11,.12);color:var(--yellow);border:1px solid rgba(245,158,11,.25);}
+.npill{font-size:11px;padding:3px 7px;border-radius:5px;background:var(--bg3);color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px;}
+.icbtn{width:27px;height:27px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;font-size:12px;}
+.icbtn:hover{border-color:var(--accent);background:rgba(79,142,247,.1);}
+.icbtn.del:hover{border-color:var(--red);background:rgba(239,68,68,.1);}
+.racts{display:flex;gap:3px;}
+.empty{text-align:center;padding:44px 20px;color:var(--text3);}
+.empty .emo{font-size:38px;margin-bottom:10px;}
+.empty p{font-size:13px;margin-bottom:14px;line-height:1.6;}
+
+/* TABS */
+.tabs{display:flex;gap:3px;padding:3px;background:var(--bg3);border-radius:9px;}
+.tab{flex:1;padding:6px 9px;border-radius:6px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;color:var(--text2);background:transparent;transition:all .15s;white-space:nowrap;}
+.tab.active{background:var(--card);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.3);}
+
+/* MESSAGES */
+.rpanel{display:flex;flex-direction:column;gap:14px;}
+.mlog{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;}
+.mlog::-webkit-scrollbar{width:4px;}
+.mlog::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.mi{background:var(--bg3);border-radius:9px;padding:9px 11px;border-left:3px solid;animation:fadeUp .3s ease;}
+.mi.sent{border-left-color:var(--accent);}
+.mi.alert{border-left-color:var(--red);}
+.mi.received{border-left-color:var(--green);}
+.mitop{display:flex;justify-content:space-between;margin-bottom:3px;}
+.mito{font-size:11px;font-weight:700;color:var(--text2);}
+.mitime{font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace;}
+.mitxt{font-size:12px;color:var(--text);line-height:1.5;}
+.mcompose{padding:12px;border-top:1px solid var(--border);}
+.csel,.cinp{width:100%;padding:8px 11px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;margin-bottom:7px;}
+.cinp{resize:none;height:54px;}
+.csel:focus,.cinp:focus{outline:none;border-color:var(--accent);}
+.cacts{display:flex;gap:6px;}
+.bsendwa{flex:1;padding:8px;border-radius:8px;border:none;background:#25D366;color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .2s;}
+.bsendwa:hover{background:#1ebe5d;}
+.bsendsms{padding:8px 11px;border-radius:8px;border:1px solid rgba(79,142,247,.4);background:rgba(79,142,247,.08);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;}
+.bsendsms:hover{background:rgba(79,142,247,.18);}
+.balert{padding:8px 11px;border-radius:8px;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.08);color:var(--red);font-size:12px;font-weight:700;cursor:pointer;}
+.balert:hover{background:rgba(239,68,68,.18);}
+
+/* QUICK */
+.qacts{padding:12px;display:flex;flex-direction:column;gap:7px;}
+.qarow{display:flex;gap:6px;}
+.qabtn{flex:1;padding:8px 5px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all .15s;}
+.qabtn:hover{border-color:var(--accent);color:var(--accent);background:rgba(79,142,247,.08);}
+.ncnt{background:var(--red);color:#fff;font-size:10px;font-weight:800;width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-left:3px;}
+
+/* SEND MODAL */
+.send-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;width:440px;max-width:95vw;animation:popIn .2s ease;}
+.sprev{background:var(--bg3);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;margin:14px 0 16px;border-left:3px solid var(--accent);color:var(--text);}
+.sphone-ok{display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:var(--green);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px;}
+.sphone-no{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--red);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px;}
+.smethods{display:flex;gap:8px;margin-bottom:4px;}
+
+/* GENERIC MODAL */
+.mov{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;}
+.mov.active{display:flex;}
+.mbox{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;width:510px;max-width:95vw;animation:popIn .2s ease;}
+.mtitle{font-size:17px;font-weight:800;margin-bottom:3px;}
+.msub{font-size:12px;color:var(--text2);margin-bottom:18px;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px;}
+.mf label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;}
+.mf input,.mf select,.mf textarea{width:100%;padding:9px 11px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;}
+.mf input:focus,.mf select:focus,.mf textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.1);}
+.mf input::placeholder,.mf textarea::placeholder{color:var(--text3);}
+.mf textarea{resize:none;height:65px;}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;}
+.attog{display:flex;gap:4px;flex-wrap:wrap;}
+.atbtn{padding:6px 11px;border-radius:6px;border:1px solid var(--border);font-size:12px;font-weight:700;cursor:pointer;background:var(--bg3);color:var(--text3);transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.atbtn.p{background:rgba(34,197,94,.15);color:var(--green);border-color:rgba(34,197,94,.4);}
+.atbtn.a{background:rgba(239,68,68,.15);color:var(--red);border-color:rgba(239,68,68,.4);}
+.atbtn.l{background:rgba(245,158,11,.15);color:var(--yellow);border-color:rgba(245,158,11,.4);}
+.starsel{display:flex;gap:3px;}
+.star{font-size:22px;cursor:pointer;filter:grayscale(1) opacity(.4);transition:all .15s;}
+.star.on{filter:none;}
+.star:hover{transform:scale(1.2);}
+
+/* TOAST */
+.tc{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:7px;}
+.toast{padding:11px 16px;border-radius:11px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;animation:slideIn .3s ease;box-shadow:0 8px 28px rgba(0,0,0,.45);}
+.ts{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--green);}
+.ti{background:rgba(79,142,247,.15);border:1px solid rgba(79,142,247,.3);color:var(--accent);}
+.tw{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--red);}
+
+::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@media(max-width:1050px){.twocol{grid-template-columns:1fr;}}
+@media(max-width:720px){.srow{grid-template-columns:repeat(2,1fr);}.main{padding:14px;}header{padding:0 14px;}.thr,.tdr{grid-template-columns:28px 1fr 82px 52px;}.thr>*:nth-child(n+5),.tdr>*:nth-child(n+5){display:none;}}
+
+/* ── MOBILE PWA ── */
+* { -webkit-tap-highlight-color: transparent; }
+body { -webkit-overflow-scrolling: touch; }
+input, select, textarea { font-size: 16px !important; } /* prevent iOS zoom */
+.main { padding-bottom: 80px; }
+
+/* Bottom nav for mobile */
+.bot-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: rgba(10,14,26,.96); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  grid-template-columns: repeat(4,1fr);
+}
+.bot-nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 6px 4px; border: none; background: transparent;
+  color: var(--text3); cursor: pointer; transition: color .2s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.bot-nav-btn.active { color: var(--accent); }
+.bot-nav-btn .bni { font-size: 22px; }
+.bot-nav-btn .bnl { font-size: 10px; font-weight: 600; }
+
+/* Sections shown/hidden on mobile */
+.mobile-section { display: block; }
+
+/* Install banner */
+.install-banner {
+  display: none; position: fixed; bottom: 70px; left: 12px; right: 12px; z-index: 160;
+  background: var(--card); border: 1px solid var(--accent); border-radius: 16px;
+  padding: 14px 16px; gap: 12px; align-items: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  animation: popIn .3s ease;
+}
+.install-banner.show { display: flex; }
+.install-banner p { flex: 1; font-size: 13px; line-height: 1.5; }
+.install-banner p b { color: var(--accent); }
+.inst-btn { padding: 8px 14px; border-radius: 9px; border: none; background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.inst-close { background: none; border: none; color: var(--text3); font-size: 18px; cursor: pointer; padding: 4px; }
+
+@media(max-width:768px) {
+  header { padding: 0 14px; height: 56px; }
+  .hname, .hrole, .itbtn { display: none; }
+  .hav { width: 32px; height: 32px; font-size: 12px; }
+  .logo { font-size: 16px; }
+  .logo-ic { width: 30px; height: 30px; font-size: 14px; }
+  .main { padding: 14px 12px 90px; gap: 14px; }
+  .bot-nav { display: grid; }
+  .twocol { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .sc { padding: 14px 16px; }
+  .sval { font-size: 28px; }
+  .thr { display: none; }
+  .tdr { grid-template-columns: 1fr auto auto; gap: 8px; padding: 12px 14px; }
+  .tdr > .tnum { display: none; }
+  .tdr > *:nth-child(4),
+  .tdr > *:nth-child(5),
+  .tdr > *:nth-child(6) { display: none; }
+  /* Mobile student card style */
+  .tdr { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tinf { flex: 1; min-width: 0; }
+  .tname { font-size: 14px; }
+  .tpar { font-size: 11px; }
+  .racts { margin-left: auto; }
+  .ptitle h1 { font-size: 18px; }
+  .ptitle p { font-size: 11px; }
+  .tact { gap: 6px; }
+  .tact .btn { font-size: 11px; padding: 7px 10px; }
+  /* sections */
+  .mob-hide { display: none !important; }
+  .sgrid { grid-template-columns: 1fr; }
+  .setup-box { padding: 24px 18px; }
+  .stitle { font-size: 17px; }
+  .mbox { padding: 20px 16px; }
+  .mgrid { grid-template-columns: 1fr; }
+  .send-box { padding: 20px 16px; }
+  .smethods { flex-direction: column; }
+  .chead { flex-direction: column; align-items: flex-start; }
+}
+@media(min-width:769px) {
+  .bot-nav { display: none !important; }
+  .install-banner { bottom: 24px; max-width: 420px; left: 50%; transform: translateX(-50%); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<div class="setup-ov" id="setupOv" style="display:none;">
+<div class="setup-box">
+  <div class="setup-logo">
+    <div class="setup-logo-ic">📚</div>
+    <div class="setup-logo-tx">Sinif<span>Nəzarət</span></div>
+  </div>
+  <div class="sbar"><div class="sbar-i active" id="sb1"></div><div class="sbar-i" id="sb2"></div><div class="sbar-i" id="sb3"></div></div>
+
+  <!-- Step 1 -->
+  <div id="ss1">
+    <div class="stitle">Sinif məlumatlarını daxil edin</div>
+    <div class="sdesc">Proqramı ilk dəfə istifadə edirsiniz. Zəhmət olmasa aşağıdakı məlumatları doldurun.</div>
+    <div class="sgrid">
+      <div class="sf"><label>Sinif nömrəsi</label><input id="s1n" placeholder="Məs: 7, 8, 9"></div>
+      <div class="sf"><label>Bölmə</label><select id="s1s"><option>A</option><option selected>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+    </div>
+    <div class="sgrid">
+      <div class="sf"><label>Sinif rəhbərinin adı, soyadı</label><input id="s1t" placeholder="Ad Soyad"></div>
+      <div class="sf"><label>Fənn</label><input id="s1f" placeholder="Məs: Riyaziyyat"></div>
+    </div>
+    <div class="sgrid">
+      <div class="sf"><label>Məktəbin tam adı</label><input id="s1sc" placeholder="Məktəb adı"></div>
+      <div class="sf"><label>Tədris ili</label><input id="s1y" value="2024-2025"></div>
+    </div>
+    <div class="sact"><button class="btn bp" onclick="step1()">Növbəti →</button></div>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="ss2" class="sh">
+    <div class="stitle">Şagirdləri əlavə edin</div>
+    <div class="sdesc">Valideynin nömrəsini və e-poçtunu daxil edin — bildirişlər <b>WhatsApp, SMS və e-poçt</b> ilə çatdırılacaq.</div>
+    <div id="stlist" style="max-height:175px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
+    <div style="background:var(--bg3);border:1px dashed var(--border);border-radius:12px;padding:13px;">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">➕ Yeni şagird</div>
+      <div class="sgrid" style="margin-bottom:9px;">
+        <div class="sf" style="margin:0;"><label>Şagirdin adı, soyadı</label><input id="nSN" placeholder="Ad Soyad"></div>
+        <div class="sf" style="margin:0;"><label>Valideynin adı, soyadı</label><input id="nPN" placeholder="Valideyn adı"></div>
+      </div>
+      <div class="sgrid" style="margin-bottom:9px;">
+        <div class="sf" style="margin:0;"><label>📱 WhatsApp nömrəsi</label><input id="nPP" placeholder="+994 50 123 45 67"></div>
+        <div class="sf" style="margin:0;"><label>📧 E-poçt ünvanı</label><input id="nEM" placeholder="email@gmail.com" type="email"></div>
+      </div>
+      <button class="btn bp" style="width:100%;justify-content:center;padding:11px;" onclick="addSS()">+ Əlavə et</button>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;">💡 Enter ilə sürətlə əlavə edə bilərsiniz.</div>
+    </div>
+    <div class="sact"><button class="btn bg" onclick="goStep(1)">← Geri qayıt</button><button class="btn bp" onclick="step2()">Növbəti →</button></div>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="ss3" class="sh" style="text-align:center;">
+    <div style="font-size:52px;margin-bottom:14px;">🎉</div>
+    <div class="stitle" id="s3t">Hazırsınız!</div>
+    <div class="sdesc" id="s3d" style="margin-bottom:16px;"></div>
+    <div style="background:var(--bg3);border-radius:12px;padding:16px;text-align:left;margin-bottom:18px;display:flex;flex-direction:column;gap:9px;font-size:13px;" id="s3s"></div>
+    <div class="sact" style="justify-content:center;"><button class="btn bg" onclick="goStep(2)">← Geri qayıt</button><button class="btn bp" style="font-size:15px;padding:12px 28px;" onclick="finish()">🚀 Paneli Aç</button></div>
+  </div>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo"><div class="logo-ic">📚</div>Sinif<span>Nəzarət</span></div>
+  <div class="hmeta">
+    <div class="livebadge"><div class="ldot"></div><span id="clk">Canlı</span></div>
+    <div class="hinfo"><div class="av" id="hav">SR</div><div><div class="hname" id="hnm">—</div><div class="hrole" id="hrl">Sinif Rəhbəri</div></div></div>
+    <button class="itbtn" onclick="openSet()">⚙️ Ayarlar</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="ptop">
+    <div class="ptitle"><h1 id="ptitle">— <span>Bu günün mənzərəsi</span></h1><p id="pdate">—</p></div>
+    <div class="tact">
+      <button class="btn bg" onclick="doExport()">📄 Hesabat</button>
+      <button class="btn bg" onclick="openSet()">⚙️ Sinif Ayarları</button>
+      <button class="btn bp" onclick="openAdd()">➕ Şagird Əlavə Et</button>
+    </div>
+  </div>
+
+  <div class="srow">
+    <div class="sc bl"><div class="slabel">Ümumi Şagird</div><div class="sval bl" id="stT">0</div><div class="ssub">Qeydiyyatlı</div><div class="sbar2"><div class="sbar2-f" style="width:100%;background:var(--accent)"></div></div></div>
+    <div class="sc gr"><div class="slabel">Dərsdə iştirak edir</div><div class="sval gr" id="stP">0</div><div class="ssub" id="stPc">—</div><div class="sbar2"><div class="sbar2-f" id="bP" style="width:0%;background:var(--green)"></div></div></div>
+    <div class="sc rd"><div class="slabel">Qayıb</div><div class="sval rd" id="stA">0</div><div class="ssub">Valideynə bildiriş göndərildi</div><div class="sbar2"><div class="sbar2-f" id="bA" style="width:0%;background:var(--red)"></div></div></div>
+    <div class="sc yl"><div class="slabel">Gecikən</div><div class="sval yl" id="stL">0</div><div class="ssub">Valideyn xəbərdar olundu</div><div class="sbar2"><div class="sbar2-f" id="bL" style="width:0%;background:var(--yellow)"></div></div></div>
+  </div>
+
+  <div class="twocol">
+    <div class="card">
+      <div class="chead">
+        <div class="chead-l"><div class="cic bl">👥</div><div><div class="ctitle">Şagird Siyahısı</div><div class="csub" id="tsub">Davamiyyət və dərsdəki fəallıq nəzarəti</div></div></div>
+        <div class="tabs">
+          <button class="tab active" onclick="filt('all',this)">Hamısı</button>
+          <button class="tab" onclick="filt('present',this)">İştirak</button>
+          <button class="tab" onclick="filt('absent',this)">Qayıb</button>
+          <button class="tab" onclick="filt('late',this)">Gecikən</button>
+        </div>
+      </div>
+      <div class="thr"><div>#</div><div>Ad / Valideyn</div><div>Davamiyyət</div><div>Fəallıq</div><div>Qeyd</div><div>Bildiriş</div><div>Əməl.</div></div>
+      <div id="trows"></div>
+    </div>
+
+    <div class="rpanel">
+      <div class="card">
+        <div class="chead">
+          <div class="chead-l"><div class="cic gr">💬</div><div><div class="ctitle">Valideyn Mesajları <span class="ncnt" id="mcnt">0</span></div><div class="csub">WhatsApp ilə birbaşa göndər</div></div></div>
+        </div>
+        <div class="mlog" id="mlog"><div class="empty"><div class="emo">💬</div><p>Hələlik mesaj yoxdur</p></div></div>
+        <div class="mcompose">
+          <select class="csel" id="mto"><option value="">Valideyn seçin...</option></select>
+          <textarea class="cinp" id="mbody" placeholder="Mesaj yazın..."></textarea>
+          <div class="cacts">
+            <button class="bsendwa" onclick="cWA()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp
+            </button>
+            <button class="bsendsms" onclick="cSMS()">📱 SMS</button>
+            <button class="bemail" onclick="cEmail()" style="border-radius:8px;padding:8px 10px;">📧</button>
+            <button class="balert" onclick="cAlert()">🚨</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chead"><div class="chead-l"><div class="cic yl">⚡</div><div><div class="ctitle">Sürətli Əməliyyatlar</div><div class="csub">Toplu bildiriş</div></div></div></div>
+        <div class="qacts">
+          <div class="qarow"><button class="qabtn" onclick="bulkWA('absent')">📩 Qayıblara WA</button><button class="qabtn" onclick="bulkWA('late')">⏰ Gecikənlərə WA</button></div>
+          <div class="qarow"><button class="qabtn" onclick="allPresent()">✅ Hamısını iştirakçı et</button><button class="qabtn" onclick="endLesson()">🔔 Dərsi bitir</button></div>
+          <div class="qarow"><button class="qabtn" onclick="weeklyRep()">📊 Həftəlik hesabat</button><button class="qabtn" onclick="openAdd()">➕ Şagird əlavə et</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEND MODAL -->
+<div class="mov" id="sendMov">
+<div class="send-box">
+  <div class="mtitle" id="sMtitle">Mesaj göndər</div>
+  <div class="msub" id="sMsub"></div>
+  <div id="sPhone"></div>
+  <div class="sprev" id="sPrev"></div>
+  <div class="smethods" id="sMethods"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:10px;"><button class="btn bg" onclick="closeMov('sendMov')">Ləğv et</button></div>
+</div>
+</div>
+
+<!-- STUDENT MODAL -->
+<div class="mov" id="studMov">
+<div class="mbox">
+  <div class="mtitle" id="stMtitle">Şagird</div>
+  <div class="msub" id="stMsub"></div>
+  <div class="mgrid">
+    <div class="mf" style="grid-column:span 2"><label>Şagirdin adı, soyadı *</label><input id="mNm" placeholder="Ad Soyad"></div>
+    <div class="mf"><label>Valideynin adı, soyadı</label><input id="mPr" placeholder="Valideyn adı"></div>
+    <div class="mf"><label>📱 WhatsApp nömrəsi</label><input id="mPh" placeholder="+994 50 XXX XX XX"></div>
+    <div class="mf" style="grid-column:span 2"><label>📧 Valideynin e-poçtu</label><input id="mEm" type="email" placeholder="email@gmail.com"></div>
+    <div class="mf" style="grid-column:span 2"><label>Davamiyyət</label>
+      <div class="attog" id="attog">
+        <button class="atbtn p" onclick="setA('present')">✅ Dərsdə iştirak edir</button>
+        <button class="atbtn" onclick="setA('absent')">❌ Qayıbdır</button>
+        <button class="atbtn" onclick="setA('late')">⏰ Gecikib</button>
+      </div>
+    </div>
+    <div class="mf" style="grid-column:span 2"><label>Fəallıq (1–5)</label>
+      <div class="starsel" id="starsel">
+        <span class="star on" data-v="1" onclick="setSt(1)">⭐</span>
+        <span class="star on" data-v="2" onclick="setSt(2)">⭐</span>
+        <span class="star on" data-v="3" onclick="setSt(3)">⭐</span>
+        <span class="star" data-v="4" onclick="setSt(4)">⭐</span>
+        <span class="star" data-v="5" onclick="setSt(5)">⭐</span>
+      </div>
+    </div>
+    <div class="mf" style="grid-column:span 2"><label>Qeyd</label><textarea id="mNt" placeholder="Xəstədir, gec gəldi, aktiv idi..."></textarea></div>
+  </div>
+  <div class="mfoot"><button class="btn bg" onclick="closeMov('studMov')">Ləğv et</button><button class="btn bp" onclick="saveS()">💾 Yadda saxla</button></div>
+</div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="mov" id="setMov">
+<div class="mbox">
+  <div class="mtitle">⚙️ Sinif Ayarları</div>
+  <div class="msub">Sinif rəhbəri və sinif məlumatlarını yeniləyin</div>
+  <div class="mgrid">
+    <div class="mf"><label>Sinif (məs: 7-B)</label><input id="pCl" placeholder="7-B"></div>
+    <div class="mf"><label>Tədris ili</label><input id="pYr" placeholder="2024-2025"></div>
+    <div class="mf"><label>Sinif rəhbərinin adı</label><input id="pTe" placeholder="Ad Soyad"></div>
+    <div class="mf"><label>Fənn</label><input id="pSu" placeholder="Riyaziyyat"></div>
+    <div class="mf" style="grid-column:span 2"><label>Məktəbin tam adı</label><input id="pSc" placeholder="Məktəb adı"></div>
+  </div>
+  <div class="mfoot"><button class="btn bg" onclick="closeMov('setMov')">Ləğv et</button><button class="btn bp" onclick="saveSet()">💾 Yadda saxla</button></div>
+</div>
+</div>
+
+<div class="tc" id="tc"></div>
+
+<script>
+const CL=['#4f8ef7','#7c5af7','#22c55e','#f59e0b','#ef4444','#f97316','#06b6d4','#ec4899','#84cc16','#a855f7'];
+let prof={cls:'',teacher:'',subject:'',school:'',year:'2024-2025'};
+let studs=[],msgs=[],tmpSt=[];
+let eid=null,cAtt='present',cStar=3,cFilt='all',pMsg=null;
+
+// ── SETUP ──
+function goStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('ss'+i).classList.add('sh');
+    const b=document.getElementById('sb'+i);
+    b.className='sbar-i'+(i<n?' done':i===n?' active':'');
+  });
+  document.getElementById('ss'+n).classList.remove('sh');
+}
+function step1(){
+  const n=V('s1n'),t=V('s1t');
+  if(!n){toast('Zəhmət olmasa sinif nömrəsini daxil edin!','tw');return;}
+  if(!t){toast('Zəhmət olmasa sinif rəhbərinin adını daxil edin!','tw');return;}
+  prof.cls=n+'-'+V('s1s');prof.teacher=t;prof.subject=V('s1f');prof.school=V('s1sc');prof.year=V('s1y')||'2024-2025';
+  renderSetup();goStep(2);setTimeout(()=>document.getElementById('nSN').focus(),150);
+}
+function renderSetup(){
+  const c=document.getElementById('stlist');
+  if(!tmpSt.length){c.innerHTML='<div style="text-align:center;padding:12px;color:var(--text3);font-size:13px;">Hələ şagird əlavə edilməyib</div>';return;}
+  c.innerHTML=tmpSt.map((s,i)=>`<div class="sstud-item">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <div style="width:28px;height:28px;border-radius:7px;background:${CL[i%CL.length]}22;color:${CL[i%CL.length]};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">${ini(s.nm)}</div>
+      <div><div style="font-size:13px;font-weight:600;">${s.nm}</div><div style="font-size:11px;color:var(--text2);">👤 ${s.pr||'—'} &nbsp;📱 ${s.ph||'<span style="color:var(--yellow)">—</span>'} &nbsp;📧 ${s.em||'<span style="color:var(--yellow)">—</span>'}</div></div>
+    </div>
+    <div class="icbtn del" onclick="rmST(${i})">🗑️</div>
+  </div>`).join('');
+}
+function addSS(){
+  const nm=V('nSN'),pr=V('nPN'),ph=V('nPP'),em=V('nEM');
+  if(!nm){toast('Zəhmət olmasa şagirdin adını, soyadını daxil edin!','tw');return;}
+  tmpSt.push({nm,pr:pr||'—',ph:ph||'',em:em||''});
+  ['nSN','nPN','nPP','nEM'].forEach(id=>{document.getElementById(id).value='';}); 
+  document.getElementById('nSN').focus();renderSetup();toast('✅ '+nm+' əlavə edildi','ts');
+}
+function rmST(i){tmpSt.splice(i,1);renderSetup();}
+function step2(){
+  document.getElementById('s3s').innerHTML=`
+    <div><span style="color:var(--text3)">🏫 Məktəb:</span> <b>${prof.school||'—'}</b></div>
+    <div><span style="color:var(--text3)">📚 Sinif:</span> <b style="color:var(--accent)">${prof.cls}</b></div>
+    <div><span style="color:var(--text3)">👩‍🏫 Sinif rəhbəri:</span> <b>${prof.teacher}</b></div>
+    <div><span style="color:var(--text3)">📖 Fənn:</span> <b>${prof.subject||'—'}</b></div>
+    <div><span style="color:var(--text3)">📅 Tədris ili:</span> <b>${prof.year}</b></div>
+    <div><span style="color:var(--text3)">👥 Şagird sayı:</span> <b style="color:var(--green)">${tmpSt.length}</b></div>`;
+  document.getElementById('s3t').textContent=prof.cls+' sinfi hazırdır!';
+  document.getElementById('s3d').textContent=prof.teacher+', bütün məlumatları yoxlayın.';
+  goStep(3);
+}
+function finish(){
+  studs=tmpSt.map((s,i)=>({id:i+1,nm:s.nm,pr:s.pr,ph:s.ph,em:s.em||'',att:'present',act:3,note:''}));
+  applyProf();document.getElementById('setupOv').style.display='none';
+  renderT();updStats();fillRec();
+  saxla();
+  toast('🎉 Xoş gəldiniz, '+prof.teacher+'!','ts');
+}
+
+// ── PROFILE ──
+function applyProf(){
+  const av=prof.teacher.split(' ').map(p=>p[0]||'').join('').slice(0,2).toUpperCase()||'SR';
+  document.getElementById('hav').textContent=av;
+  document.getElementById('hnm').textContent=prof.teacher||'Sinif Rəhbəri';
+  document.getElementById('hrl').textContent=(prof.cls||'—')+' Sinif Rəhbəri';
+  document.getElementById('ptitle').innerHTML=(prof.cls||'Sinif')+' — <span>Bu günün mənzərəsi</span>';
+  const d=new Date();
+  const days=['Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə'];
+  const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+  document.getElementById('pdate').textContent=days[d.getDay()]+', '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()+(prof.school?' — '+prof.school:'');
+}
+function openSet(){
+  document.getElementById('pCl').value=prof.cls;document.getElementById('pYr').value=prof.year;
+  document.getElementById('pTe').value=prof.teacher;document.getElementById('pSu').value=prof.subject;
+  document.getElementById('pSc').value=prof.school;openMov('setMov');
+}
+function saveSet(){
+  prof.cls=V('pCl')||prof.cls;prof.year=V('pYr');prof.teacher=V('pTe')||prof.teacher;
+  prof.subject=V('pSu');prof.school=V('pSc');applyProf();saxla();closeMov('setMov');toast('✅ Tənzimləmələr uğurla yadda saxlanıldı','ts');
+}
+
+// ── HELPERS ──
+function V(id){return document.getElementById(id).value.trim();}
+function ini(n){return(n||'?').split(' ').map(p=>p[0]||'').join('').slice(0,2).toUpperCase();}
+function fmtPh(p){if(!p||p==='—'||!p.trim())return null;p=p.replace(/[\s\-()]/g,'');if(p.startsWith('0'))p='+994'+p.slice(1);if(!p.startsWith('+'))p='+994'+p;return p;}
+function nowT(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function strs(n){let s='';for(let i=1;i<=5;i++)s+=i<=n?'⭐':'✩';return s;}
+function waUrl(ph,txt){
+  const num=fmtPh(ph).replace('+','');
+  const encoded=encodeURIComponent(txt);
+  return 'https://wa.me/'+num+'?text='+encoded;
+}
+function openWA(ph,txt){
+  if(!ph||!fmtPh(ph)){toast('⚠️ Nömrə qeyd edilməyib!','tw');return;}
+  const url=waUrl(ph,txt);
+  // Mobil: birbaşa tətbiqi aç
+  const isMob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(isMob){
+    // iOS: whatsapp://, Android: intent://
+    const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(isIOS){
+      const appUrl='whatsapp://send?phone='+fmtPh(ph).replace('+','')+'&text='+encodeURIComponent(txt);
+      window.location.href=appUrl;
+      // Əgər tətbiq yoxdursa wa.me açılsın
+      setTimeout(()=>{ window.open(url,'_blank'); },1500);
+    } else {
+      // Android intent
+      const intent='intent://send?phone='+fmtPh(ph).replace('+','')+'&text='+encodeURIComponent(txt)+'#Intent;scheme=whatsapp;package=com.whatsapp;end';
+      window.location.href=intent;
+      setTimeout(()=>{ window.location.href=url; },1500);
+    }
+  } else {
+    window.open(url,'_blank');
+  }
+}
+function smsUrl(ph,txt){return'sms:'+fmtPh(ph)+'?body='+encodeURIComponent(txt);}
+function attBadge(a){if(a==='present')return'<div class="ab p">✅ İştirak</div>';if(a==='absent')return'<div class="ab a">❌ Qayıb</div>';return'<div class="ab l">⏰ Gecikən</div>';}
+
+// ── RENDER ──
+function renderT(){
+  const list=cFilt==='all'?studs:studs.filter(s=>s.att===cFilt);
+  const c=document.getElementById('trows');
+  if(!studs.length){c.innerHTML='<div class="empty"><div class="emo">👥</div><p>Hələ şagird əlavə edilməyib.<br><b>➕ Şagird Əlavə Et</b> düyməsini basın.</p><button class="btn bp" onclick="openAdd()" style="margin:0 auto;">➕ Şagird Əlavə Et</button></div>';return;}
+  if(!list.length){c.innerHTML='<div class="empty"><div class="emo">🔍</div><p>Bu kateqoriyada şagird yoxdur</p></div>';return;}
+  c.innerHTML=list.map((s,i)=>{
+    const col=CL[s.id%CL.length];
+    const fp=fmtPh(s.ph);
+    let notif;
+    if(s.att!=='present'){
+      notif=fp
+        ?`<a href="#" onclick="quickWA(${s.id});return false;" style="color:#25D366;font-size:11px;font-weight:700;text-decoration:none;">📩 WA Göndər</a>`
+        :`<span style="color:var(--red);font-size:11px;" title="Nömrə əlavə edin">⚠️ Nömrə yox</span>`;
+    } else {notif='<span style="color:var(--text3);font-size:11px;">—</span>';}
+    return`<div class="tdr">
+      <div class="tnum">${i+1}</div>
+      <div class="tinf"><div class="tav" style="background:${col}22;color:${col}">${ini(s.nm)}</div><div><div class="tname">${s.nm}</div><div class="tpar">👤 ${s.pr} ${fp?'📱':'<span style="color:var(--red)" title="WhatsApp nömrəsi yoxdur">⚠️</span>'}</div></div></div>
+      <div>${attBadge(s.att)}</div>
+      <div style="font-size:12px">${s.att==='absent'?'—':strs(s.act)}</div>
+      <div><div class="npill">${s.note||'—'}</div></div>
+      <div>${notif}</div>
+      <div class="racts"><div class="icbtn" onclick="openEdit(${s.id})" title="Redaktə">✏️</div><div class="icbtn del" onclick="delS(${s.id})" title="Sil">🗑️</div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('tsub').textContent=list.length+' / '+studs.length+' şagird';
+}
+function updStats(){
+  const t=studs.length,p=studs.filter(s=>s.att==='present').length,a=studs.filter(s=>s.att==='absent').length,l=studs.filter(s=>s.att==='late').length;
+  document.getElementById('stT').textContent=t;
+  document.getElementById('stP').textContent=p;
+  document.getElementById('stA').textContent=a;
+  document.getElementById('stL').textContent=l;
+  const pct=t?Math.round(p/t*100):0;
+  document.getElementById('stPc').textContent=pct+'% davamiyyət';
+  document.getElementById('bP').style.width=pct+'%';
+  document.getElementById('bA').style.width=(t?Math.round(a/t*100):0)+'%';
+  document.getElementById('bL').style.width=(t?Math.round(l/t*100):0)+'%';
+}
+function fillRec(){
+  const s=document.getElementById('mto');
+  s.innerHTML='<option value="">Valideyn seçin...</option>'+studs.map(s=>`<option value="${s.id}">${s.pr} (${s.nm})${fmtPh(s.ph)?'':' ⚠️'}</option>`).join('');
+}
+function filt(type,btn){cFilt=type;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderT();}
+
+// ── ADD/EDIT ──
+function openAdd(){
+  eid=null;
+  document.getElementById('stMtitle').textContent='➕ Yeni Şagird Əlavə Et';
+  document.getElementById('stMsub').textContent='Şagird və valideyn məlumatlarını daxil edin';
+  ['mNm','mPr','mPh','mEm','mNt'].forEach(id=>document.getElementById(id).value='');
+  cAtt='present';cStar=3;rAtt();rStars();openMov('studMov');
+  setTimeout(()=>document.getElementById('mNm').focus(),200);
+}
+function openEdit(id){
+  eid=id;const s=studs.find(x=>x.id===id);
+  document.getElementById('stMtitle').textContent='✏️ '+s.nm;
+  document.getElementById('stMsub').textContent='Valideyn: '+s.pr+' • '+(s.ph||'⚠️ Nömrə yoxdur');
+  document.getElementById('mNm').value=s.nm;document.getElementById('mPr').value=s.pr;
+  document.getElementById('mPh').value=s.ph;document.getElementById('mEm').value=s.em||'';document.getElementById('mNt').value=s.note;
+  cAtt=s.att;cStar=s.act;rAtt();rStars();openMov('studMov');
+}
+function delS(id){
+  const s=studs.find(x=>x.id===id);
+  if(!confirm(s.nm+' adlı şagirdi siyahıdan silmək istədiyinizə əminsinizmi?'))return;
+  studs=studs.filter(x=>x.id!==id);renderT();updStats();fillRec();saxla();saxla();toast('🗑️ '+s.nm+' silindi','tw');
+}
+function setA(v){cAtt=v;rAtt();}
+function rAtt(){const b=document.getElementById('attog').querySelectorAll('.atbtn');b[0].className='atbtn'+(cAtt==='present'?' p':'');b[1].className='atbtn'+(cAtt==='absent'?' a':'');b[2].className='atbtn'+(cAtt==='late'?' l':'');}
+function setSt(v){cStar=v;rStars();}
+function rStars(){document.querySelectorAll('#starsel .star').forEach(s=>s.classList.toggle('on',parseInt(s.dataset.v)<=cStar));}
+function saveS(){
+  const nm=V('mNm'),pr=V('mPr'),ph=V('mPh'),em=V('mEm'),note=V('mNt');
+  if(!nm){toast('Zəhmət olmasa şagirdin adını, soyadını daxil edin!','tw');return;}
+  if(eid){
+    const s=studs.find(x=>x.id===eid),oldA=s.att;
+    s.nm=nm;s.pr=pr||'—';s.ph=ph||'';s.em=em||'';s.att=cAtt;s.act=cStar;s.note=note;
+    if(oldA!==cAtt&&cAtt!=='present'){
+      const msg='['+prof.cls+' - '+prof.teacher+'] '+nm+(cAtt==='absent'?' bu gün dərsə gəlməmişdir. Xahiş edirik məlumat verəsiniz.':' dərsə gecikib.'+(note?' '+note:''));
+      showSend(s,msg,'alert');
+    }
+    toast('✅ Şagirdin məlumatları uğurla yeniləndi','ts');
+  } else {
+    const nid=studs.length?Math.max(...studs.map(x=>x.id))+1:1;
+    studs.push({id:nid,nm,pr:pr||'—',ph:ph||'',em:em||'',att:cAtt,act:cStar,note});
+    toast('✅ '+nm+' şagird siyahıya uğurla əlavə edildi','ts');
+  }
+  renderT();updStats();fillRec();saxla();closeMov('studMov');
+}
+
+// ── SEND ──
+function showSend(stud,txt,type){
+  pMsg={stud,txt,type};
+  const fp=fmtPh(stud.ph);
+  document.getElementById('sMtitle').textContent=type==='alert'?'🚨 Xəbərdarlıq göndər':'📤 Mesaj göndər';
+  document.getElementById('sMsub').textContent='Alıcı: '+stud.pr+' ('+stud.nm+')';
+  const fe=stud.em&&stud.em.includes('@');
+  let badges='';
+  if(fp) badges+='<div class="sphone-ok" style="margin-right:6px;">📱 '+stud.ph+'</div>';
+  else badges+='<div class="sphone-no" style="margin-right:6px;">⚠️ Nömrə yoxdur</div>';
+  if(fe) badges+='<div class="sphone-ok" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--yellow);">📧 '+stud.em+'</div>';
+  else badges+='<div class="sphone-no" style="background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3);color:var(--yellow);">⚠️ E-poçt yoxdur</div>';
+  document.getElementById('sPhone').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">'+badges+'</div>';
+  document.getElementById('sPrev').textContent=txt;
+  const m=document.getElementById('sMethods');
+  let methodsHtml='<div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;">';
+  if(fp){
+    methodsHtml+=`<button class="bwa" style="flex:1;min-width:130px;border-radius:10px;" onclick="doSend('wa')"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</button>`;
+    methodsHtml+=`<button class="bsms" style="border-radius:10px;" onclick="doSend('sms')">📱 SMS</button>`;
+  } else {
+    methodsHtml+='<div style="font-size:12px;color:var(--yellow);padding:8px;">⚠️ Nömrə yoxdur — WhatsApp/SMS üçün şagirdi redaktə edin (✏️)</div>';
+  }
+  if(fe){
+    methodsHtml+=`<button class="bemail" style="border-radius:10px;" onclick="doSend('email')">📧 E-poçt</button>`;
+  } else {
+    methodsHtml+='<div style="font-size:12px;color:var(--yellow);padding:8px;">⚠️ E-poçt yoxdur — əlavə etmək üçün şagirdi redaktə edin (✏️)</div>';
+  }
+  methodsHtml+='</div>';
+  m.innerHTML=methodsHtml;
+  openMov('sendMov');
+}
+function doSend(m){
+  if(!pMsg)return;
+  const{stud,txt,type}=pMsg;
+  if(m==='wa'){
+    const fp=fmtPh(stud.ph);
+    if(!fp){toast('⚠️ Nömrə yoxdur!','tw');return;}
+    openWA(stud.ph,txt);toast('🟢 WhatsApp tətbiqi açılır...','ts');
+  } else if(m==='sms'){
+    const fp=fmtPh(stud.ph);
+    if(!fp){toast('⚠️ Nömrə yoxdur!','tw');return;}
+    window.location.href=smsUrl(stud.ph,txt);toast('📱 SMS proqramı açıldı — mesajı göndərin','ti');
+  } else if(m==='email'){
+    const em=stud.em;
+    if(!em||!em.includes('@')){toast('⚠️ E-poçt ünvanı qeyd edilməyib!','tw');return;}
+    const subj=encodeURIComponent('['+prof.cls+'] Bildiriş — '+stud.nm);
+    const body=encodeURIComponent(txt);
+    window.location.href='mailto:'+em+'?subject='+subj+'&body='+body;
+    toast('📧 E-poçt proqramı açıldı — '+stud.pr+' valideynə mesaj göndərin','ti');
+  }
+  logMsg(stud.pr,txt,type);closeMov('sendMov');pMsg=null;
+}
+
+function logMsg(to,txt,type){msgs.push({to,txt,time:nowT(),type});renderMsgs();saxla();}
+function renderMsgs(){
+  const log=document.getElementById('mlog');
+  if(!msgs.length){log.innerHTML='<div class="empty"><div class="emo">💬</div><p>Hələlik mesaj yoxdur</p></div>';return;}
+  log.innerHTML=msgs.slice().reverse().map(m=>`<div class="mi ${m.type}"><div class="mitop"><div class="mito">${m.type==='received'?'📥 ':m.type==='alert'?'🚨 ':'📤 '}${m.to}</div><div class="mitime">${m.time}</div></div><div class="mitxt">${m.txt}</div></div>`).join('');
+  document.getElementById('mcnt').textContent=msgs.filter(m=>m.type==='received').length;
+}
+
+// ── COMPOSE ──
+function getSelStud(){const id=parseInt(document.getElementById('mto').value);return studs.find(s=>s.id===id)||null;}
+function cWA(){
+  const s=getSelStud(),txt=V('mbody');
+  if(!s){toast('Zəhmət olmasa valideyn seçin!','tw');return;}
+  if(!txt){toast('Zəhmət olmasa mesaj yazın!','tw');return;}
+  showSend(s,'['+prof.cls+'] '+txt,'sent');
+}
+function cSMS(){
+  const s=getSelStud(),txt=V('mbody');
+  if(!s){toast('Zəhmət olmasa valideyn seçin!','tw');return;}
+  if(!txt){toast('Zəhmət olmasa mesaj yazın!','tw');return;}
+  const fp=fmtPh(s.ph);
+  if(!fp){toast('⚠️ Bu valideynin nömrəsi qeyd edilməyib!','tw');return;}
+  window.location.href=smsUrl(s.ph,'['+prof.cls+'] '+txt);
+  logMsg(s.pr,txt,'sent');document.getElementById('mbody').value='';toast('📱 SMS proqramı açıldı — mesajı göndərin','ti');
+}
+function cAlert(){
+  const s=getSelStud(),txt=V('mbody')||'Zəhmət olmasa məktəblə əlaqə saxlayın.';
+  if(!s){toast('Zəhmət olmasa valideyn seçin!','tw');return;}
+  showSend(s,'🚨 ['+prof.cls+' - '+prof.teacher+'] '+txt,'alert');
+}
+function cEmail(){
+  const s=getSelStud(),txt=V('mbody');
+  if(!s){toast('Zəhmət olmasa valideyn seçin!','tw');return;}
+  if(!txt){toast('Zəhmət olmasa mesaj yazın!','tw');return;}
+  if(!s.em||!s.em.includes('@')){toast('⚠️ Bu valideynin e-poçt ünvanı qeyd edilməyib!','tw');return;}
+  const subj=encodeURIComponent('['+prof.cls+'] Bildiriş — '+s.nm);
+  const body=encodeURIComponent('['+prof.cls+' - '+prof.teacher+']\n\n'+txt);
+  window.location.href='mailto:'+s.em+'?subject='+subj+'&body='+body;
+  logMsg(s.pr,txt,'sent');document.getElementById('mbody').value='';
+  toast('📧 E-poçt proqramı açıldı — '+s.pr+' valideynə mesaj göndərin','ti');
+}
+function quickWA(id){
+  const s=studs.find(x=>x.id===id);
+  const msg='['+prof.cls+' - '+prof.teacher+'] '+s.nm+(s.att==='absent'?' bu gün dərsə gəlməmişdir. Xahiş edirik məlumat verəsiniz.':' dərsə gecikib.');
+  showSend(s,msg,'alert');
+}
+
+// ── BULK ──
+function bulkWA(type){
+  const tgts=studs.filter(s=>s.att===type);
+  if(!tgts.length){toast('Bu kateqoriyada şagird yoxdur','ti');return;}
+  const waOk=tgts.filter(s=>fmtPh(s.ph)),emOk=tgts.filter(s=>s.em&&s.em.includes('@'));
+  let delay=0;
+  waOk.forEach(s=>{
+    const msg='['+prof.cls+' - '+prof.teacher+'] '+(type==='absent'?s.nm+' bu gün dərsə gəlməmişdir. Xahiş edirik məlumat verəsiniz.':s.nm+' dərsə gecikib.');
+    logMsg(s.pr,msg,'alert');setTimeout(()=>{openWA(s.ph,msg);},delay);delay+=900;
+  });
+  if(emOk.length){
+    const allEmails=emOk.map(s=>s.em).join(',');
+    const msg='['+prof.cls+' - '+prof.teacher+'] '+(type==='absent'?'Şagirdiniz bu gün dərsə gəlməmişdir.':'Şagirdiniz dərsə gecikib.');
+    setTimeout(()=>{
+      const subj=encodeURIComponent('['+prof.cls+'] '+(type==='absent'?'Qayıb bildirişi':'Gecikən bildirişi'));
+      const body=encodeURIComponent(msg);
+      window.location.href='mailto:'+allEmails+'?subject='+subj+'&body='+body;
+    },delay);
+    delay+=900;
+  }
+  const noContact=tgts.filter(s=>!fmtPh(s.ph)&&!(s.em&&s.em.includes('@')));
+  if(noContact.length)toast('⚠️ '+noContact.length+' valideynin əlaqəsi yoxdur','tw');
+  if(waOk.length)toast('🟢 '+waOk.length+' WA açıldı','ts');
+  if(emOk.length)toast('📧 '+emOk.length+' e-poçt proqramı açıldı','ti');
+}
+function allPresent(){studs.forEach(s=>{s.att='present';});renderT();updStats();saxla();saxla();toast('✅ Bütün şagirdlər iştirakçı kimi uğurla qeyd edildi','ts');}
+function endLesson(){
+  const low=studs.filter(s=>s.att==='present'&&s.act<=2);let d=0;
+  low.forEach(s=>{const msg='['+prof.cls+' - '+prof.teacher+'] '+s.nm+' bu gün dərsdə fəal iştirak etməmişdir.';logMsg(s.pr,msg,'sent');const fp=fmtPh(s.ph);if(fp){setTimeout(()=>{openWA(s.ph,msg);},d);d+=900;}});
+  toast('🔔 Dərs başa çatdı! '+low.length+' valideynə WhatsApp göndərildi','ti');
+}
+function weeklyRep(){
+  if(!studs.length){toast('Şagird yoxdur','tw');return;}
+  const p=studs.filter(s=>s.att==='present').length,pct=Math.round(p/studs.length*100);let d=0;
+  studs.forEach(s=>{const msg='['+prof.cls+' Həftəlik Hesabat] Hörmətli '+s.pr+', '+s.nm+' bu gün '+(s.att==='present'?'dərsdə iştirak etmişdir':'dərsə gəlməmişdir')+'. Fəallıq: '+s.act+'/5. Sinifin davamiyyəti: '+pct+'%.';logMsg(s.pr,msg,'sent');const fp=fmtPh(s.ph);if(fp){setTimeout(()=>{openWA(s.ph,msg);},d);d+=900;}});
+  toast('📊 Həftəlik hesabat '+studs.length+' valideynə göndərildi','ts');
+}
+function doExport(){
+  if(!studs.length){toast('Şagird yoxdur','tw');return;}
+  let csv='Sinif: '+prof.cls+'\nSinif rəhbəri: '+prof.teacher+'\nMəktəb: '+prof.school+'\nTədris ili: '+prof.year+'\n\nAd Soyad,Valideyn,Nömrə,Davamiyyət,Fəallıq,Qeyd\n';
+  studs.forEach(s=>{csv+='"'+s.nm+'","'+s.pr+'","'+s.ph+'","'+(s.em||'')+'","'+s.att+'","'+s.act+'","'+s.note+'"\n';});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=prof.cls+'-hesabat.csv';a.click();
+  toast('📄 Hesabat yükləndi','ts');
+}
+
+// ── MODALS ──
+function openMov(id){document.getElementById(id).classList.add('active');}
+function closeMov(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('.mov').forEach(o=>{o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');});});
+
+// ── TOAST ──
+function toast(msg,cls='ts'){const c=document.getElementById('tc');const el=document.createElement('div');el.className='toast '+cls;el.textContent=msg;c.appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300);},3500);}
+
+// ── SETUP ENTER ──
+['nSN','nPN','nPP','nEM'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')addSS();});});
+
+// ── CLOCK ──
+setInterval(()=>{const n=new Date();const t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');const el=document.getElementById('clk');if(el)el.textContent=t;},1000);
+
+// ── PWA SERVICE WORKER ──
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').then(r=>console.log('SW registered')).catch(e=>console.log('SW error',e));
+  });
+}
+
+// ── INSTALL PROMPT ──
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); deferredPrompt=e;
+  setTimeout(()=>document.getElementById('installBanner').classList.add('show'), 2000);
+});
+document.getElementById('installBtn').addEventListener('click', ()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{
+    deferredPrompt=null;
+    document.getElementById('installBanner').classList.remove('show');
+  });
+});
+window.addEventListener('appinstalled', ()=>{
+  document.getElementById('installBanner').classList.remove('show');
+  toast('✅ Tətbiq uğurla quraşdırıldı!','ts');
+});
+
+// ── LOCALSTORAGE PERSISTENCE ──
+// ══ YADDAŞ (localStorage) ══
+const DB = {
+  KEY: 'sn_v3',
+  save: function(){
+    try{
+      const data = {
+        v: 3,
+        prof: prof,
+        studs: studs,
+        msgs: msgs.slice(-100),
+        ts: Date.now()
+      };
+      const json = JSON.stringify(data);
+      localStorage.setItem(DB.KEY, json);
+      localStorage.setItem(DB.KEY+'_bak', json);
+      return true;
+    } catch(e){ console.warn('Saxlama xətası:', e); return false; }
+  },
+  load: function(){
+    try{
+      const raw = localStorage.getItem(DB.KEY) || localStorage.getItem(DB.KEY+'_bak');
+      if(!raw) return false;
+      const data = JSON.parse(raw);
+      if(!data || !data.prof) return false;
+      prof  = data.prof  || prof;
+      studs = data.studs || [];
+      msgs  = data.msgs  || [];
+      return !!(prof.teacher && prof.cls);
+    } catch(e){ console.warn('Yükləmə xətası:', e); return false; }
+  },
+  clear: function(){
+    [DB.KEY, DB.KEY+'_bak',
+     'sn_data_v2','sn_backup','sn_prof','sn_studs','sn_msgs'
+    ].forEach(k => localStorage.removeItem(k));
+  }
+};
+function saveData(){ DB.save(); }
+
+// ── MOBILE TAB SWITCHING ──
+function showMobTab(tab, btn){
+  const isMob = window.innerWidth <= 768;
+  document.querySelectorAll('.bot-nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(!isMob) return;
+  
+  const statsEl = document.querySelector('.srow');
+  const tableEl = document.querySelector('.section-card');
+  const rpanelEl = document.querySelector('.rpanel');
+  
+  // Get all section cards
+  const allCards = document.querySelectorAll('.section-card');
+  const statsRow = document.querySelector('.srow');
+  const pageTop = document.querySelector('.ptop');
+  
+  if(tab==='students'){
+    pageTop.style.display='flex';
+    statsRow.style.display='none';
+    allCards.forEach((c,i)=>{ c.style.display = i===0?'block':'none'; });
+    document.querySelector('.rpanel').style.display='none';
+    document.querySelector('.rpanel').parentElement.style.gridTemplateColumns='1fr';
+  } else if(tab==='stats'){
+    pageTop.style.display='flex';
+    statsRow.style.display='grid';
+    allCards.forEach(c=>{ c.style.display='none'; });
+    document.querySelector('.rpanel').style.display='none';
+  } else if(tab==='messages'){
+    pageTop.style.display='none';
+    statsRow.style.display='none';
+    allCards.forEach((c,i)=>{ c.style.display = i===1?'block':'none'; });
+    document.querySelector('.rpanel').style.display='flex';
+    document.querySelector('.rpanel').parentElement.style.gridTemplateColumns='1fr';
+  } else if(tab==='actions'){
+    pageTop.style.display='none';
+    statsRow.style.display='none';
+    allCards.forEach((c,i)=>{ c.style.display = i===2?'block':'none'; });
+    document.querySelector('.rpanel').style.display='flex';
+    document.querySelector('.rpanel').parentElement.style.gridTemplateColumns='1fr';
+  }
+}
+
+// Auto-save artıq birbaşa funksiyaların içindədir
+
+// Load saved data on startup
+
+
+
+
+// ══ YADDAŞ SİSTEMİ ══
+const STORE_KEY = 'sinifnezearet_v1';
+
+function saxla() {
+  try {
+    const data = {
+      prof:  prof,
+      studs: studs,
+      msgs:  msgs.slice(-100)
+    };
+    const json = JSON.stringify(data);
+    localStorage.setItem(STORE_KEY, json);
+    localStorage.setItem(STORE_KEY + '_yedek', json);
+  } catch(e) { console.warn('Saxlama xətası:', e); }
+}
+
+function yukle() {
+  try {
+    const json = localStorage.getItem(STORE_KEY)
+               || localStorage.getItem(STORE_KEY + '_yedek');
+    if (!json) return false;
+    const data = JSON.parse(json);
+    if (!data || !data.prof || !data.prof.teacher) return false;
+    prof  = data.prof;
+    studs = data.studs || [];
+    msgs  = data.msgs  || [];
+    return true;
+  } catch(e) {
+    console.warn('Yükləmə xətası:', e);
+    return false;
+  }
+}
+
+function baslat() {
+  const setupEl = document.getElementById('setupOv');
+  const var_var = yukle();
+  if (var_var) {
+    setupEl.style.display = 'none';
+    applyProf();
+    renderT();
+    updStats();
+    fillRec();
+    renderMsgs();
+  } else {
+    setupEl.style.display = 'flex';
+  }
+}
+
+// Səhifə yüklənəndə başlat
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', baslat);
+} else {
+  baslat();
+}
+</script>
+
+<!-- INSTALL BANNER -->
+<div class="install-banner" id="installBanner">
+  <div style="font-size:28px;">📲</div>
+  <p><b>SinifNəzarət</b>-i telefona quraşdırın — internet olmadan da işləyir!</p>
+  <button class="inst-btn" id="installBtn">Quraşdır</button>
+  <button class="inst-close" onclick="document.getElementById('installBanner').classList.remove('show')">✕</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bot-nav" id="botNav">
+  <button class="bot-nav-btn active" onclick="showMobTab('students',this)" id="bnStudents">
+    <span class="bni">👥</span><span class="bnl">Şagirdlər</span>
+  </button>
+  <button class="bot-nav-btn" onclick="showMobTab('stats',this)" id="bnStats">
+    <span class="bni">📊</span><span class="bnl">Statistika</span>
+  </button>
+  <button class="bot-nav-btn" onclick="showMobTab('messages',this)" id="bnMessages">
+    <span class="bni">💬</span><span class="bnl">Mesajlar</span>
+  </button>
+  <button class="bot-nav-btn" onclick="showMobTab('actions',this)" id="bnActions">
+    <span class="bni">⚡</span><span class="bnl">Əməliyyat</span>
+  </button>
+</nav>
+
+</body>
+</html>
